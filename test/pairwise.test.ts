@@ -88,3 +88,14 @@ test('EMBOSS matcher format with position ruler lines', () => {
     ],
   })
 })
+
+test('a match line below the two rows, as Clustal writes it', () => {
+  const block = 's1   ACGT\ns2   ACGA\n     ***\n'
+  expect(parsePairwise(`${block}\n${block}`)).toEqual({
+    consensus: '*** *** ',
+    alns: [
+      { id: 's1', seq: 'ACGTACGT' },
+      { id: 's2', seq: 'ACGAACGA' },
+    ],
+  })
+})

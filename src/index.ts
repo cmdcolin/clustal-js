@@ -58,8 +58,14 @@ export function parsePairwise(contents: string) {
       `Expected exactly 2 sequences in pairwise alignment, got ${alns.length}`,
     )
   }
+  const [a, b] = alns as [Row, Row]
+  if (a.seq.length !== b.seq.length) {
+    throw new Error(
+      `Sequence lengths differ: ${a.id} has ${a.seq.length}, ${b.id} has ${b.seq.length}`,
+    )
+  }
   return {
     consensus,
-    alns: alns as [Row, Row],
+    alns: [a, b] as [Row, Row],
   }
 }

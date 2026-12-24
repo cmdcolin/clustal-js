@@ -73,7 +73,7 @@ export function assertSameRows(first: string[], ids: string[]) {
   for (let i = 0; i < rows; i++) {
     if (first[i] !== ids[i]) {
       throw new Error(
-        `Block rows do not match the first block at row ${i + 1}: expected ${first[i] ?? 'no row'}, found ${ids[i] ?? 'no row'} (${first.length} rows in the first block, ${ids.length} in this one)`,
+        `Block rows do not match the first block at row ${i + 1}: expected ${first[i] ?? 'no row'}, found ${ids[i] ?? 'no row'} (${first.length} rows in the first block, ${ids.length} in this one). The file may hold more than one alignment`,
       )
     }
   }

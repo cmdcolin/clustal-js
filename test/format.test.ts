@@ -45,3 +45,49 @@ test('throws when a later block has different rows', () => {
     /do not match/,
   )
 })
+
+test('pairwise ids may hold punctuation', () => {
+  const pair = 'NM_001.1  ACGT\n          |||.\nsp|P1|A   ACGA\n'
+  expect(parsePairwise(pair).alns).toEqual([
+    { id: 'NM_001.1', seq: 'ACGT' },
+    { id: 'sp|P1|A', seq: 'ACGA' },
+  ])
+})
+
+test('a BLAST match line holding letters is not a third sequence', () => {
+  const hsp = [
+    'Query: 1 MKLSAIVSSK 10',
+    '         L+S+  IVSS',
+    'Sbjct: 5 ALLSQRIVSS 14',
+  ].join('\n')
+  expect(parsePairwise(hsp).alns).toEqual([
+    { id: 'Query:', seq: 'MKLSAIVSSK' },
+    { id: 'Sbjct:', seq: 'ALLSQRIVSS' },
+  ])
+})
+
+test('throws when a later pairwise block names other rows', () => {
+  const two =
+    'ref 1 KILI 4\n      |:.|\nhit1 1 -VLL 3\n\nref 1 KILI 4\n      ||||\nhit2 1 -ILI 3\n'
+  expect(() => parsePairwise(two)).toThrow(/expected hit1, found hit2/)
+})
+
+test('does not take an EMBOSS "Global:" header for the ids', () => {
+  const old =
+    'Global: PAPA vs CATL\nScore: 499.50\n\nPAPA 1 MAMI 4\n         |\nCATL 1 --MN 2\n'
+  expect(() => parsePairwise(old)).toThrow(/do not match/)
+})
+
+// an EMBOSS row with no residues has no sequence column, so its end position
+// is read as the sequence
+test('throws when the two rows come out at different lengths', () => {
+  const pair =
+    'KV1K 101 GTKV 104\n         |.:.\nIF1Y   7 GGKN 10\n\nKV1K 105     104\n   \nIF1Y  11 RRRG 14\n'
+  expect(() => parsePairwise(pair)).toThrow(/lengths differ/)
+})
+
+test('a long match line of letters takes linear time', () => {
+  const start = performance.now()
+  expect(() => parsePairwise('A'.repeat(40_000))).toThrow('No blocks parsed')
+  expect(performance.now() - start).toBeLessThan(1000)
+})
