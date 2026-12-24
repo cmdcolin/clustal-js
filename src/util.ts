@@ -68,11 +68,23 @@ export function parseBlock(arr: Iterator<string>) {
   }
 }
 
+export function assertSameRows(first: string[], ids: string[]) {
+  const rows = Math.max(first.length, ids.length)
+  for (let i = 0; i < rows; i++) {
+    if (first[i] !== ids[i]) {
+      throw new Error(
+        `Block rows do not match the first block at row ${i + 1}: expected ${first[i] ?? 'no row'}, found ${ids[i] ?? 'no row'} (${first.length} rows in the first block, ${ids.length} in this one)`,
+      )
+    }
+  }
+}
+
 export function parseBlocks(arr: Iterator<string>) {
   let block
   const res = parseBlock(arr)
   if (res !== undefined) {
     while ((block = parseBlock(arr))) {
+      assertSameRows(res.ids, block.ids)
       for (let i = 0; i < block.seqs.length; i++) {
         res.seqs[i] += block.seqs[i]!
       }
