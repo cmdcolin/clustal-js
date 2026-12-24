@@ -30,17 +30,14 @@ export interface Row {
 }
 
 export function parse(contents: string) {
-  const iter = contents.split('\n')[Symbol.iterator]()
+  const iter = contents.split(/\r?\n/)[Symbol.iterator]()
   return parseClustalIter(iter)
 }
 
 export function parsePairwise(contents: string) {
-  const filtered = contents
-    .split('\n')
-    .filter(f => !f.startsWith('#'))
-    .join('\n')
+  const lines = contents.split(/\r?\n/).filter(f => !f.startsWith('#'))
 
-  const res = parsePairwiseBlocks(filtered.split('\n')[Symbol.iterator]())
+  const res = parsePairwiseBlocks(lines[Symbol.iterator]())
   if (res === undefined) {
     throw new Error('No blocks parsed')
   }

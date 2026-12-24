@@ -35,14 +35,14 @@ export function getSeqBounds(line: string) {
 
 // Use the first block to get the sequence identifiers
 export function parseBlock(arr: Iterator<string>) {
-  let line = getFirstNonEmptyLine(arr)
+  let line: string | undefined = getFirstNonEmptyLine(arr)
   const block = []
   let consensusLine = ''
   if (!line) {
     return undefined
   }
 
-  while (line) {
+  while (line?.trim()) {
     if (line.startsWith(' ')) {
       consensusLine = line
     } else {
