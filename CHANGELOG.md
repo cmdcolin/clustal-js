@@ -1,3 +1,26 @@
+## [2.1.0](https://github.com/cmdcolin/clustal-js/compare/v2.0.19...v2.1.0) (2026-12-26)
+
+### Chores
+
+- Drop persisted checkout credentials and the publish job's cache ([08bc027](https://github.com/cmdcolin/clustal-js/commit/08bc0273dabfef7e12640e33ff772e4f49bdc03a))
+
+### Documentation
+
+- Trusted publishing adds provenance without a --provenance flag ([938fca6](https://github.com/cmdcolin/clustal-js/commit/938fca664ab37b72ee43400ffb866926a601967e))
+- Npm trust needs --allow-publish and npm 11.15 ([db4f63c](https://github.com/cmdcolin/clustal-js/commit/db4f63c0350f6bb888c6808de1b3011270ab2e89))
+
+### Other Changes
+
+- Point the build badge at main ([0ae293e](https://github.com/cmdcolin/clustal-js/commit/0ae293e16fa7d99596b01aa2a183797d84bd971d))
+- Rewrite AI-writing tropes in README and CONTRIBUTING ([816367f](https://github.com/cmdcolin/clustal-js/commit/816367f4198d83aab683edd6e83f05a1b2e5a994))
+- Fix doc errors found in the tropes audit ([924b7ec](https://github.com/cmdcolin/clustal-js/commit/924b7ec1d9c10189b3f84e4a1565506857e23fde))
+- Restore wording the tropes rewrite changed without a trope ([6953aa1](https://github.com/cmdcolin/clustal-js/commit/6953aa1a6161042b316fbe80d5e80bf1f4fbf475))
+- Bump deps, drop unused dev deps and stale ignores ([8954b8b](https://github.com/cmdcolin/clustal-js/commit/8954b8b24078bb67f95ae49fa28f0a74db895770))
+- Link the build badge to the workflow's Actions page ([612ca71](https://github.com/cmdcolin/clustal-js/commit/612ca71a3f104f8defc6cbe051cc486cb92b3145))
+- Parse CRLF files and end a block at a whitespace-only line ([63c396d](https://github.com/cmdcolin/clustal-js/commit/63c396d7cc0c4101539e5e6d22d18c3f9b202f07))
+- Throw when a block does not repeat the first block's rows ([907e57f](https://github.com/cmdcolin/clustal-js/commit/907e57f7363d7659e24a14b2ae3ca985b77ac316))
+- Read pairwise ids that hold punctuation, and throw on misread blocks ([25826d9](https://github.com/cmdcolin/clustal-js/commit/25826d9b2d2b1d8d482d44a66b0489616af6a7d4))
+
 ## [2.0.19](https://github.com/cmdcolin/clustal-js/compare/v2.0.18...v2.0.19) (2026-10-01)
 
 ### Chores
